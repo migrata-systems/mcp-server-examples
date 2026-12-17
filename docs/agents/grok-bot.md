@@ -1,4 +1,4 @@
-# Connect Grok (Grok Bot) to the Migrata MCP server
+# Connect Grok Bot (Grok) to the Migrata MCP server
 
 > Grok supports custom MCP connectors from grok.com/connectors. The server must be publicly reachable, which Migrata's endpoint is.
 

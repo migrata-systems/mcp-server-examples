@@ -6,7 +6,7 @@ An **MCP server for email, file, calendar and contact migrations**, with everyth
 
 **Coding agents:** [Claude Code](docs/agents/claude-code.md), [OpenAI Codex](docs/agents/openai-codex.md), [Grok Build](docs/agents/grok-build.md), [Cline](docs/agents/cline.md), [OpenHands](docs/agents/openhands.md), [Devin](docs/agents/devin.md), [Hermes Agent](docs/agents/hermes.md), [OpenClaw](docs/agents/openclaw.md), Cursor, VS Code Copilot, Windsurf, Gemini CLI ([`clients/`](clients/README.md)).
 
-**Assistants and always-on agents:** [Manus](docs/agents/manus.md), [Perplexity Computer](docs/agents/perplexity-computer.md), [Grok](docs/agents/grok-bot.md), [Gemini](docs/agents/gemini-agent.md), [Meta Muse](docs/agents/meta-muse.md), [Claude Duet](docs/agents/claude-duet.md), [ChatGPT Dots and agents](docs/agents/chatgpt-dots.md), Claude Desktop.
+**Assistants and always-on agents:** [Manus](docs/agents/manus.md), [Perplexity Computer](docs/agents/perplexity-computer.md), [Grok Bot](docs/agents/grok-bot.md), [Gemini](docs/agents/gemini-agent.md), [Meta Muse](docs/agents/meta-muse.md), [Claude Duet](docs/agents/claude-duet.md), [ChatGPT Dots and agents](docs/agents/chatgpt-dots.md), Claude Desktop.
 
 Any client that can reach a remote MCP server over Streamable HTTP and send an API-key header or bearer token works. See [all agent guides](docs/agents/README.md).
 

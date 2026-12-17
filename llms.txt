@@ -10,7 +10,7 @@
 - [Troubleshooting](docs/troubleshooting.md)
 
 ## Connect an agent
-- [Agent guides](docs/agents/README.md): Claude Code, OpenAI Codex, Grok Build, Cline, OpenHands, Devin, Hermes, OpenClaw, Manus, Perplexity Computer, Grok, Gemini, Meta Muse, Claude Duet, ChatGPT Dots
+- [Agent guides](docs/agents/README.md): Claude Code, OpenAI Codex, Grok Build, Cline, OpenHands, Devin, Hermes, OpenClaw, Manus, Perplexity Computer, Grok Bot, Gemini, Meta Muse, Claude Duet, ChatGPT Dots
 - [Client configs](clients/README.md): Cursor, VS Code, Windsurf, Gemini CLI, Claude Desktop
 
 ## Skills and prompts

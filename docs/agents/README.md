@@ -20,7 +20,7 @@ One hosted MCP server (`https://api.migrata.systems/mcp`, sandbox `https://test.
 |---|---|
 | Manus | [manus](manus.md) |
 | Perplexity Computer | [perplexity-computer](perplexity-computer.md) |
-| Grok (Grok Bot) | [grok-bot](grok-bot.md) |
+| Grok Bot (Grok) | [grok-bot](grok-bot.md) |
 | Gemini (web, Enterprise, Agent) | [gemini-agent](gemini-agent.md) |
 | Meta Muse | [meta-muse](meta-muse.md) |
 | Claude Duet | [claude-duet](claude-duet.md) |
