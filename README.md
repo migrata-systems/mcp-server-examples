@@ -1,6 +1,14 @@
 # Migrata Systems MCP server: examples
 
-Everything an MSP needs to run **email, file, calendar and contact migrations from an AI assistant**: client configs, ready-made agent skills, code in seven languages, a read-only dashboard and a prompt library.
+An **MCP server for email, file, calendar and contact migrations**, with everything an MSP or developer needs to run it from an AI assistant: client configs, ready-made agent skills, code in seven languages, a read-only dashboard and a prompt library. Migrate Microsoft 365, Google Workspace, Gmail, IMAP mailboxes, Google Drive, OneDrive, SharePoint, Dropbox, Box, S3 and more by asking.
+
+## Works with
+
+**Coding agents:** [Claude Code](docs/agents/claude-code.md), [OpenAI Codex](docs/agents/openai-codex.md), [Grok Build](docs/agents/grok-build.md), [Cline](docs/agents/cline.md), [OpenHands](docs/agents/openhands.md), [Devin](docs/agents/devin.md), [Hermes Agent](docs/agents/hermes.md), [OpenClaw](docs/agents/openclaw.md), Cursor, VS Code Copilot, Windsurf, Gemini CLI ([`clients/`](clients/README.md)).
+
+**Assistants and always-on agents:** [Manus](docs/agents/manus.md), [Perplexity Computer](docs/agents/perplexity-computer.md), [Grok](docs/agents/grok-bot.md), [Gemini](docs/agents/gemini-agent.md), [Meta Muse](docs/agents/meta-muse.md), [Claude Duet](docs/agents/claude-duet.md), [ChatGPT Dots and agents](docs/agents/chatgpt-dots.md), Claude Desktop.
+
+Any client that can reach a remote MCP server over Streamable HTTP and send an API-key header or bearer token works. See [all agent guides](docs/agents/README.md).
 
 The Migrata Systems MCP server is hosted, so there is nothing to install. It speaks stateless Streamable HTTP and sits on the same `/v1` API, scopes, pricing, rate limits and audit log as the [Public API](https://migrata.systems/api-reference). (For plain REST examples see [`api-usage-examples`](https://github.com/migrata-systems/api-usage-examples).)
 
@@ -26,9 +34,10 @@ Then add the server to your client from [`clients/`](clients/) and ask: *"Run th
 
 | | |
 |---|---|
-| [`clients/`](clients/) | Config for Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI |
+| [`clients/`](clients/) | Ready-to-paste config for Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI |
 | [`skills/`](skills/) | Seven skills: morning triage, bulk-migration runbook, pre-flight validation, OAuth migration, webhook debugging, licenses and forwarding, custom OAuth apps |
-| [`agents/`](agents/) | The same safety rules and tool map as always-on instructions for Cursor, Copilot, Windsurf, Gemini CLI, Codex and others |
+| [`agents/`](agents/) | The same safety rules and tool map as always-on instructions for every agent above, plus a short version to paste into chat products |
+| [`docs/agents/`](docs/agents/README.md) | A setup guide per agent: Claude Code, Codex, Grok Build, Cline, OpenHands, Devin, Hermes, OpenClaw, Manus, Perplexity, Grok, Gemini, Meta Muse, Claude Duet, ChatGPT Dots |
 | [`examples/`](examples/) | A dependency-free client in Node.js, Python, PowerShell, Go, C#, Java and curl. Plus `doctor` and a read-only MSP `triage` report |
 | [`ui/msp-console/`](ui/msp-console/) | Local read-only dashboard: bulk migrations, failed-row CSVs, license pool, clients, webhooks |
 | [`prompts/`](prompts/) | 17 ready-to-paste prompts for MSPs, developers and hosting providers |

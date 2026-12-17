@@ -17,6 +17,8 @@ const targets = {
   "agents/cursor/migrata-mcp.mdc": `---\ndescription: Rules for using the Migrata Systems MCP server (migrations, bulk migrations, MSP operations)\nalwaysApply: false\n---\n${banner}${core}`,
   // GitHub Copilot (VS Code, github.com)
   "agents/copilot/copilot-instructions.md": `${banner}${core}`,
+  // Cline rule
+  "agents/cline/migrata-mcp.md": `${banner}${core}`,
   // Windsurf rule
   "agents/windsurf/migrata-mcp.md": `---\ntrigger: model_decision\ndescription: Rules for using the Migrata Systems MCP server (migrations, bulk migrations, MSP operations)\n---\n${banner}${core}`,
 };

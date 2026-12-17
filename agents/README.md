@@ -21,6 +21,6 @@ There are two layers:
 | Gemini CLI | [`GEMINI.md`](GEMINI.md) | project root (or `~/.gemini/GEMINI.md`) |
 | Codex, Amp, Aider, Zed, others | [`AGENTS.md`](AGENTS.md) | project root |
 
-Or run `node ../scripts/install-agent-files.mjs <agent> <target-project>` to copy the right file for you.
+Or run `node ../scripts/install-agent-files.mjs <agent> <target-project>` (agents: claude, cursor, copilot, windsurf, gemini, codex, grok, cline, hermes, openclaw). Setup guides for 15 more agents and assistants are in [`../docs/agents`](../docs/agents/README.md), and [`short.md`](short.md) is a compact version to paste into chat products with limited instruction space.
 
 The files are generated from [`core.md`](core.md). Edit that, then run `node scripts/build-agent-files.mjs`.

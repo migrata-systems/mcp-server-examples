@@ -1,0 +1,23 @@
+# Migrata Systems MCP server: examples
+
+> Examples, agent skills, client configs and code for the Migrata Systems MCP server: an MCP server for email, file, calendar and contact migrations (Microsoft 365, Google Workspace, Gmail, IMAP, Google Drive, OneDrive, SharePoint, Dropbox, Box, S3 and more), built for MSPs and developers. Endpoint: https://api.migrata.systems/mcp (sandbox: https://test.api.migrata.systems/mcp). Streamable HTTP; auth with X-Api-Key or Authorization: Bearer.
+
+## Start
+- [README](README.md): overview and 15-minute quickstart
+- [Getting started for MSPs](docs/getting-started-msp.md)
+- [Tool reference (44 tools)](docs/tools.md)
+- [Security checklist](docs/security.md)
+- [Troubleshooting](docs/troubleshooting.md)
+
+## Connect an agent
+- [Agent guides](docs/agents/README.md): Claude Code, OpenAI Codex, Grok Build, Cline, OpenHands, Devin, Hermes, OpenClaw, Manus, Perplexity Computer, Grok, Gemini, Meta Muse, Claude Duet, ChatGPT Dots
+- [Client configs](clients/README.md): Cursor, VS Code, Windsurf, Gemini CLI, Claude Desktop
+
+## Skills and prompts
+- [Agent skills](skills/): morning triage, bulk migration runbook, pre-flight validation, OAuth migration, webhook debugging, licenses and forwarding, custom OAuth apps
+- [Agent rules](agents/core.md) and [short version](agents/short.md)
+- [Prompt library](prompts/README.md)
+
+## Code
+- [Examples](examples/README.md): Node.js, Python, PowerShell, Go, C#, Java, curl
+- [MSP Console](ui/msp-console/README.md): local read-only dashboard
