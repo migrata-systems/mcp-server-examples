@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "migrata-systems": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://test.api.migrata.systems/mcp",
+        "--header",
+        "X-Api-Key:${MIGRATA_API_KEY}"
+      ],
+      "env": {
+        "MIGRATA_API_KEY": "YOUR_MIGRATA_TEST_API_KEY"
+      }
+    }
+  }
+}

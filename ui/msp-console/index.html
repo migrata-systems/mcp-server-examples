@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrata MSP Console</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b2330; --mute:#667085; --line:#e4e7ec; --accent:#2457d6; --bad:#b42318; --warn:#b54708; --good:#067647; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f141b; --card:#171e28; --ink:#e7ecf3; --mute:#98a2b3; --line:#2a3441; --accent:#7ba3ff; --bad:#ff8a80; --warn:#ffb86b; --good:#5fd39a; } }
+  * { box-sizing:border-box } body { margin:0; font:14px/1.45 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
+  header { display:flex; gap:16px; align-items:baseline; padding:14px 24px; border-bottom:1px solid var(--line); background:var(--card) }
+  header h1 { font-size:16px; margin:0 } header small { color:var(--mute) }
+  nav { display:flex; gap:4px; padding:0 24px; background:var(--card); border-bottom:1px solid var(--line) }
+  nav button { background:none; border:0; padding:10px 14px; color:var(--mute); font:inherit; cursor:pointer; border-bottom:2px solid transparent }
+  nav button[aria-selected=true] { color:var(--ink); border-color:var(--accent) }
+  main { padding:24px; max-width:1200px; margin:0 auto } .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)) }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; overflow:auto }
+  .card h2 { margin:0 0 8px; font-size:13px; color:var(--mute); font-weight:600; text-transform:uppercase; letter-spacing:.04em }
+  .big { font-size:28px; font-weight:650 } table { border-collapse:collapse; width:100% } th,td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { color:var(--mute); font-weight:600; font-size:12px } tr.click { cursor:pointer } tr.click:hover { background:var(--bg) }
+  .pill { padding:1px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line) } .bad { color:var(--bad) } .warn { color:var(--warn) } .good { color:var(--good) }
+  pre { margin:0; white-space:pre-wrap; word-break:break-word; font:12px/1.5 ui-monospace,monospace } .err { color:var(--bad); padding:12px }
+  .bar { display:flex; gap:8px; margin-bottom:12px; align-items:center } select,button.act { font:inherit; padding:5px 10px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:6px }
+  button.act { cursor:pointer } .mute { color:var(--mute) }
+</style>
+</head>
+<body>
+<header><h1>Migrata MSP Console</h1><small id="endpoint"></small><small class="mute">read-only</small></header>
+<nav role="tablist" id="tabs"></nav>
+<main id="main"></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.flat().filter((k) => k != null)); return n; };
+const asArray = (v) => Array.isArray(v) ? v : (v && typeof v === "object" ? (Object.values(v).find(Array.isArray) ?? []) : []);
+
+async function call(tool, args = {}) {
+  const r = await fetch("/api/call", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tool, args }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error ?? r.statusText);
+  return j.result;
+}
+
+const statusClass = (s) => { s = String(s ?? "").toLowerCase(); return /fail|error|cancel/.test(s) ? "bad" : /await|pause|sched/.test(s) ? "warn" : /complet/.test(s) ? "good" : ""; };
+const cell = (k, v) => v == null ? "" : typeof v === "object" ? JSON.stringify(v) : k === "status" ? el("span", { className: `pill ${statusClass(v)}` }, String(v)) : String(v);
+
+function table(rows, onClick) {
+  if (!rows.length) return el("p", { className: "mute" }, "Nothing to show.");
+  const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))].filter((c) => rows.some((r) => typeof r[c] !== "object")).slice(0, 8);
+  return el("table", {}, el("thead", {}, el("tr", {}, cols.map((c) => el("th", {}, c)))),
+    el("tbody", {}, rows.map((r) => { const tr = el("tr", { className: onClick ? "click" : "" }, cols.map((c) => el("td", {}, cell(c, r[c])))); if (onClick) tr.onclick = () => onClick(r); return tr; })));
+}
+const card = (title, ...body) => el("div", { className: "card" }, el("h2", {}, title), ...body);
+const json = (v) => el("pre", {}, JSON.stringify(v, null, 2));
+
+const views = {
+  async Overview() {
+    const [clients, bulk, pool, paused] = await Promise.all([call("list_msp_clients"), call("list_bulk_migrations", { limit: 100 }), call("get_msp_license_pool"), call("list_msp_paused_forwarding")]);
+    const rows = asArray(bulk), counts = {}; rows.forEach((b) => counts[b.status] = (counts[b.status] ?? 0) + 1);
+    const attention = rows.filter((b) => statusClass(b.status) === "bad" || /await/i.test(b.status) || Number(b.failed) > 0);
+    return [
+      el("div", { className: "grid" },
+        card("Clients", el("div", { className: "big" }, String(asArray(clients).length))),
+        card("Bulk migrations", el("div", { className: "big" }, String(rows.length)), json(counts)),
+        card("Needs attention", el("div", { className: `big ${attention.length ? "warn" : "good"}` }, String(attention.length))),
+        card("Paused forwarding", el("div", { className: `big ${asArray(paused).length ? "warn" : ""}` }, String(asArray(paused).length)))),
+      el("p"), card("Needs attention", table(attention)), el("p"), card("License pool", json(pool)), el("p"), card("Paused JustForwarding pairs", table(asArray(paused))),
+    ];
+  },
+  async "Bulk migrations"() {
+    const rows = asArray(await call("list_bulk_migrations", { limit: 100 }));
+    const detail = el("div"), statuses = ["all", ...new Set(rows.map((r) => r.status))];
+    const list = el("div"), filter = el("select", {}, statuses.map((s) => el("option", { value: s }, s)));
+    const draw = () => list.replaceChildren(table(rows.filter((r) => filter.value === "all" || r.status === filter.value), show));
+    async function show(r) {
+      detail.replaceChildren(card(`Bulk ${r.id}`, el("p", { className: "mute" }, "Loading…")));
+      try {
+        const d = await call("get_bulk_migration", { id: r.id });
+        const csvBtn = el("button", { className: "act", textContent: "Download failed rows (CSV)" });
+        csvBtn.onclick = async () => {
+          const csv = await call("export_bulk_failed_csv", { id: r.id });
+          const a = el("a", { href: URL.createObjectURL(new Blob([typeof csv === "string" ? csv : JSON.stringify(csv)], { type: "text/csv" })), download: `${r.id}-failed.csv` }); a.click();
+        };
+        detail.replaceChildren(card(`Bulk ${r.id}`, el("div", { className: "bar" }, csvBtn), json(d)));
+      } catch (e) { detail.replaceChildren(el("div", { className: "card err" }, e.message)); }
+    }
+    filter.onchange = draw; draw();
+    return [el("div", { className: "bar" }, "Status", filter), card("Bulk migrations (click a row)", list), el("p"), detail];
+  },
+  async Clients() {
+    const [c, p] = await Promise.all([call("list_msp_clients"), call("list_msp_projects")]);
+    return [card("Client organizations", table(asArray(c))), el("p"), card("Projects", table(asArray(p)))];
+  },
+  async Webhooks() { return [card("Recent webhook deliveries", table(asArray(await call("list_webhook_deliveries"))))]; },
+  async "Look up a migration"() {
+    const input = el("input", { placeholder: "mig_abc123", size: 28 }), out = el("div");
+    const go = el("button", { className: "act", textContent: "Get status" });
+    go.onclick = async () => { try { out.replaceChildren(card("Migration", json(await call("get_migration", { id: input.value.trim() })))); } catch (e) { out.replaceChildren(el("div", { className: "card err" }, e.message)); } };
+    return [el("div", { className: "bar" }, input, go), out];
+  },
+};
+
+const tabs = $("#tabs"), main = $("#main");
+async function open(name) {
+  [...tabs.children].forEach((b) => b.setAttribute("aria-selected", b.textContent === name));
+  main.replaceChildren(el("p", { className: "mute" }, "Loading…"));
+  try { main.replaceChildren(...await views[name]()); } catch (e) { main.replaceChildren(el("div", { className: "card err" }, e.message)); }
+}
+Object.keys(views).forEach((n) => tabs.append(el("button", { role: "tab", textContent: n, onclick: () => open(n) })));
+fetch("/api/info").then((r) => r.json()).then((i) => $("#endpoint").textContent = i.endpoint);
+open("Overview");
+</script>
+</body>
+</html>
