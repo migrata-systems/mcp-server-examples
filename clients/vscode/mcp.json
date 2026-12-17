@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "migrata-api-key",
+      "description": "Migrata Systems API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "migrata": {
+      "type": "http",
+      "url": "https://api.migrata.systems/mcp",
+      "headers": {
+        "X-Api-Key": "${input:migrata-api-key}"
+      }
+    }
+  }
+}

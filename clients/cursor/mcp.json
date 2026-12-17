@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "migrata": {
+      "url": "https://api.migrata.systems/mcp",
+      "headers": {
+        "X-Api-Key": "${env:MIGRATA_API_KEY}"
+      }
+    }
+  }
+}
