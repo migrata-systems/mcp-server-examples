@@ -1,6 +1,6 @@
 # Migrata Systems MCP server: examples
 
-> Examples, agent skills, client configs and code for the Migrata Systems MCP server: an MCP server for email, file, calendar and contact migrations (Microsoft 365, Google Workspace, Gmail, IMAP, Google Drive, OneDrive, SharePoint, Dropbox, Box, S3 and more), built for MSPs and developers. Endpoint: https://api.migrata.systems/mcp (sandbox: https://test.api.migrata.systems/mcp). Streamable HTTP; auth with X-Api-Key or Authorization: Bearer.
+> Examples, agent skills, client configs and code for the Migrata Systems MCP server: an MCP server for email, file, calendar and contact migrations (Microsoft 365, Google Workspace, Gmail, IMAP, Google Drive, OneDrive, SharePoint, Dropbox, Box, S3 and more), built for MSPs and developers. Endpoint: https://api.migrata.systems/mcp. Streamable HTTP; auth with X-Api-Key or Authorization: Bearer.
 
 ## Start
 - [README](README.md): overview and 15-minute quickstart

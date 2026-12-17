@@ -5,11 +5,11 @@
 ## Pick your Gemini
 | Gemini | How |
 |---|---|
-| **Gemini web app** | Add a custom app / connected MCP server (web only). Google warns it does not vet custom servers: use a sandbox or read-only key |
+| **Gemini web app** | Add a custom app / connected MCP server (web only). Google warns it does not vet custom servers: use a read-only key |
 | **Gemini Enterprise** | An admin adds a custom MCP server as a data store. Streamable HTTP only, which is what Migrata uses |
 | **Gemini CLI** | Fully scriptable: see [`clients/gemini-cli`](../../clients/gemini-cli/README.md) |
 
-URL `https://test.api.migrata.systems/mcp`, header `X-Api-Key: <key>` (or Bearer). If an interface only offers OAuth, it cannot connect to this server.
+URL `https://api.migrata.systems/mcp`, header `X-Api-Key: <key>` (or Bearer). If an interface only offers OAuth, it cannot connect to this server.
 
 ## Instructions
 Gemini CLI: `node scripts/install-agent-files.mjs gemini ~/work/my-project`. In the web app, paste [`agents/short.md`](../../agents/short.md) into your saved info or Gem instructions.
@@ -18,7 +18,7 @@ Sources: [Gemini connected apps](https://support.google.com/gemini/answer/172091
 
 ## Before you trust it with production
 
-- Connect the **sandbox** first (`https://test.api.migrata.systems/mcp`, test key), run `node examples/node/doctor.mjs`, then switch.
+- Start with a read-only key and run `node examples/node/doctor.mjs`. Add create scopes when you need them.
 - Give the agent a **`migrations:read`** key until you want it to create or start jobs. Keys decide which tools exist (see [security](../security.md)).
 - Keep confirmations on for destructive tools: `start_bulk_migration`, `resume_msp_forwarding`, `flush_bulk_mail_park`, `cancel_bulk_migration`, `delete_bulk_migration`.
 - Add the rules in [`agents/core.md`](../../agents/core.md) (short version: [`agents/short.md`](../../agents/short.md)) and the prompts in [`prompts/`](../../prompts/README.md). Tool list: [`docs/tools.md`](../tools.md).

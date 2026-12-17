@@ -16,7 +16,7 @@ try:
     tools = client.list_tools()
     ok(f"API key accepted, {len(tools)} tools visible")
 except Exception as e:  # noqa: BLE001
-    print(f"  [fail] {e}\n  Check the key, and that it is a key for this endpoint (test keys only work on the test endpoint).")
+    print(f"  [fail] {e}\n  Check the key, and that it has not been disabled or rotated.")
     sys.exit(1)
 
 names = {t["name"] for t in tools}

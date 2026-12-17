@@ -1,6 +1,6 @@
 // Minimal Migrata MCP client for Node.js 18+ (no dependencies).
 // The server is stateless Streamable HTTP, so each call is one POST of a JSON-RPC message.
-export const DEFAULT_URL = "https://test.api.migrata.systems/mcp"; // sandbox on purpose
+export const DEFAULT_URL = "https://api.migrata.systems/mcp";
 
 export class McpToolError extends Error {
   constructor(tool, body) { super(`${tool} failed: ${typeof body === "string" ? body : JSON.stringify(body)}`); this.tool = tool; this.body = body; }

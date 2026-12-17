@@ -4,7 +4,7 @@ Run `node examples/node/doctor.mjs` first. It catches most of these.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `401 unauthorized` | Missing, disabled or wrong key. Test keys on the production URL (or the reverse). | Check the key and the URL match |
+| `401 unauthorized` | Missing, disabled or wrong key. A key for another environment. | Check the key and the URL match |
 | A tool you expect is missing from `tools/list` | The key lacks the scope (or is not an MSP key for MSP tools) | Use a key with the scope. Visibility follows scope by design |
 | `403 forbidden` on a call | Scope missing, or an MSP tool with a non-MSP key | As above; MSP access needs approval |
 | `402 insufficient_licenses` / `insufficient_credits` | MSP pool too small to start or resume | `get_msp_license_pool`, then `create_msp_license_checkout` |

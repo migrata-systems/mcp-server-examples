@@ -9,7 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-const string DefaultUrl = "https://test.api.migrata.systems/mcp"; // sandbox on purpose
+const string DefaultUrl = "https://api.migrata.systems/mcp";
 var url = Environment.GetEnvironmentVariable("MIGRATA_MCP_URL") ?? DefaultUrl;
 var key = Environment.GetEnvironmentVariable("MIGRATA_API_KEY");
 if (string.IsNullOrEmpty(key)) { Console.Error.WriteLine("Set MIGRATA_API_KEY (see .env.example)"); return 1; }

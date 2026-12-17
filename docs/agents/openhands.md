@@ -5,7 +5,7 @@
 ## Connect
 CLI:
 ```bash
-openhands mcp add migrata-systems --transport http https://test.api.migrata.systems/mcp \
+openhands mcp add migrata-systems --transport http https://api.migrata.systems/mcp \
   --header "X-Api-Key: $MIGRATA_API_KEY"
 ```
 The CLI stores it in `~/.openhands/mcp.json`. In the web app use **Customize → MCP Servers** and enter the URL and header.
@@ -20,7 +20,7 @@ If your version uses its own repository-instruction file, paste [`agents/core.md
 
 ## Before you trust it with production
 
-- Connect the **sandbox** first (`https://test.api.migrata.systems/mcp`, test key), run `node examples/node/doctor.mjs`, then switch.
+- Start with a read-only key and run `node examples/node/doctor.mjs`. Add create scopes when you need them.
 - Give the agent a **`migrations:read`** key until you want it to create or start jobs. Keys decide which tools exist (see [security](../security.md)).
 - Keep confirmations on for destructive tools: `start_bulk_migration`, `resume_msp_forwarding`, `flush_bulk_mail_park`, `cancel_bulk_migration`, `delete_bulk_migration`.
 - Add the rules in [`agents/core.md`](../../agents/core.md) (short version: [`agents/short.md`](../../agents/short.md)) and the prompts in [`prompts/`](../../prompts/README.md). Tool list: [`docs/tools.md`](../tools.md).

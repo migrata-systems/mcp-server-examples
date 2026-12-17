@@ -1,6 +1,6 @@
 # Prompt library
 
-Copy, adjust names and IDs, paste. Start on the sandbox. Prompts marked **(confirm)** end in an action that spends, starts, cuts over or deletes: a well-configured agent stops and asks first.
+Copy, adjust names and IDs, paste. Start with a read-only key. Prompts marked **(confirm)** end in an action that spends, starts, cuts over or deletes: a well-configured agent stops and asks first.
 
 ## MSP operations
 1. **Morning triage.** *"Run the Migrata morning triage for all clients: bulk migrations that are Failed, CompletedWithErrors or awaiting authorization, license pool, paused forwarding. Lead with what needs a human today."*

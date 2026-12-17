@@ -14,7 +14,6 @@ The Migrata Systems MCP server is hosted, so there is nothing to install. It spe
 
 | | URL |
 |---|---|
-| Sandbox | `https://test.api.migrata.systems/mcp` |
 | Production | `https://api.migrata.systems/mcp` |
 
 Auth: `X-Api-Key: <key>` or `Authorization: Bearer <key>`. **44 tools**, **3 documentation resources** (`migrata://docs/providers`, `…/statuses`, `…/webhooks`).
@@ -23,7 +22,7 @@ Auth: `X-Api-Key: <key>` or `Authorization: Bearer <key>`. **44 tools**, **3 doc
 
 ```bash
 git clone https://github.com/migrata-systems/mcp-server-examples && cd mcp-server-examples
-export MIGRATA_API_KEY=...                 # a sandbox key
+export MIGRATA_API_KEY=...                 # your API key
 node examples/node/doctor.mjs              # is my key ready? which scopes? an MSP key?
 node scripts/install-agent-files.mjs claude ~/work/my-project   # skills + safety rules
 ```
@@ -47,14 +46,14 @@ Then add the server to your client from [`clients/`](clients/) and ask: *"Run th
 ## Safe by design
 
 - **Two keys.** A `migrations:read` key for looking, a create-capable key for operators. A read-only key cannot see mutating tools.
-- **Sandbox by default.** Every example and config points at the test endpoint.
+- **Read-only first.** Start with a `migrations:read` key; add create scopes only when you need them.
 - **Confirm before consequences.** Tools that start, cut over, spend or delete are marked destructive. The skills and agent rules tell the assistant to confirm first.
 - **Passwords stay out of chat.** OAuth providers use consent links; bulk work uses stored credential IDs.
 - **MCP does not bypass billing, cooldowns or MSP approval.**
 
 ## Status of these examples
 
-The clients, skills and dashboard were exercised against the [mock server](mock-server/) (JSON and event-stream responses), not against the live endpoint. Response shapes in the mock are illustrative; the triage and dashboard code reads fields defensively. Run `doctor` against your sandbox first and tell us what differs.
+The clients, skills and dashboard were exercised against the [mock server](mock-server/) (JSON and event-stream responses), not against the live endpoint. Response shapes in the mock are illustrative; the triage and dashboard code reads fields defensively. Run `doctor` with a read-only key first and tell us what differs.
 
 ## License
 

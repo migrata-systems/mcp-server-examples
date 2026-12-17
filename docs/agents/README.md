@@ -1,6 +1,6 @@
 # Migrata MCP server for every AI agent
 
-One hosted MCP server (`https://api.migrata.systems/mcp`, sandbox `https://test.api.migrata.systems/mcp`) for email, file, calendar and contact migrations, with step-by-step setup for each agent below. Auth is an API key as `X-Api-Key` or `Authorization: Bearer`.
+One hosted MCP server (`https://api.migrata.systems/mcp`) for email, file, calendar and contact migrations, with step-by-step setup for each agent below. Auth is an API key as `X-Api-Key` or `Authorization: Bearer`.
 
 ## Coding agents (full tooling: skills, rules, scripts)
 | Agent | Guide | Skills / rules install |

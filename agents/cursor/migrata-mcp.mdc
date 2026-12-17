@@ -13,7 +13,7 @@ The Migrata Systems MCP server (`migrata-systems`) runs email, file, calendar an
 2. **Ask before anything that spends, starts, cuts over or deletes.** Always confirm with the user first: `start_bulk_migration`, `resume_msp_forwarding`, `flush_bulk_mail_park`, `cancel_bulk_migration`, `delete_bulk_migration`, `delete_credential`, `delete_oauth_app`. Say what will happen and what it costs.
 3. **No passwords in chat.** Gmail, Microsoft 365, Google Drive, OneDrive, SharePoint, Dropbox, Box, Zoho and pCloud use OAuth: create the migration and give the user `sourceAuthorizationUrl` and `destinationAuthorizationUrl` to open as the account owners. For bulk work use a stored `credentialId`. Never echo, log or save a password, API key or secret.
 4. **Validate before creating** for password protocols (IMAP, S3, FTP/FTPS, WebDAV, CalDAV, CardDAV) with the matching `validate_*_credentials` tool.
-5. **Sandbox first.** `https://test.api.migrata.systems/mcp` takes test keys. Production is `https://api.migrata.systems/mcp`.
+5. **Read-only first.** Production is `https://api.migrata.systems/mcp`. Start with a read-only key and add create scopes only when needed.
 6. **Respect limits.** 60 requests per minute per key (10 per minute for credential validation). On `429`, wait for `Retry-After`. Do not call a tool per row when a list call exists.
 7. **Report errors as they are.** Tools return `isError: true` with a JSON body `{ code, message, details }`. Quote the code. Do not try to work around `402`, `403`, `409` or MSP approval; explain them.
 

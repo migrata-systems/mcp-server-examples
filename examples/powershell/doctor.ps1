@@ -7,7 +7,7 @@ $cfg = Get-MigrataConfig
 "Endpoint: $($cfg.Url)"
 if ($cfg.Url -match '//api\.migrata\.systems') { '  Production endpoint: mutating tools will affect real migrations and billing.' }
 try { $tools = @(Get-MigrataTools); ok "API key accepted, $($tools.Count) tools visible" }
-catch { "  [fail] $_"; '  Check the key, and that it is a key for this endpoint (test keys only work on the test endpoint).'; exit 1 }
+catch { "  [fail] $_"; '  Check the key, and that it has not been disabled or rotated.'; exit 1 }
 $names = $tools.name
 foreach ($s in @(@('migrations:read', 'get_migration'), @('credentials:validate', 'validate_mail_credentials'), @('migrations:create', 'create_mail_migration'))) {
     if ($names -contains $s[1]) { ok "$($s[0]): granted" } else { warn "$($s[0]): not granted" }

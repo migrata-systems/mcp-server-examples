@@ -10,7 +10,7 @@
   "servers": {
     "migrata-systems": {
       "type": "http",
-      "url": "https://test.api.migrata.systems/mcp",
+      "url": "https://api.migrata.systems/mcp",
       "headers": {
         "X-Api-Key": "${input:migrataApiKey}"
       }

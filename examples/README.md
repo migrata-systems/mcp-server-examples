@@ -2,7 +2,7 @@
 
 Every example is a dependency-free, single-purpose client for the stateless Streamable HTTP endpoint: one POST per JSON-RPC message, JSON or event-stream responses both handled, retry on `429` and `5xx`.
 
-All of them default to the **sandbox** and read `MIGRATA_API_KEY` (and optionally `MIGRATA_MCP_URL`).
+All of them default to `https://api.migrata.systems/mcp` and read `MIGRATA_API_KEY` (and optionally `MIGRATA_MCP_URL`).
 
 ## Generic command line (every language)
 

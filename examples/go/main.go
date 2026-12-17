@@ -21,7 +21,7 @@ import (
 	"time"
 )
 
-const defaultURL = "https://test.api.migrata.systems/mcp" // sandbox on purpose
+const defaultURL = "https://api.migrata.systems/mcp"
 
 type rpcResponse struct {
 	ID     json.RawMessage `json:"id"`

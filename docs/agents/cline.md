@@ -10,8 +10,8 @@ In Cline, open **MCP Servers → Configure** and add:
   "mcpServers": {
     "migrata-systems": {
       "type": "streamableHttp",
-      "url": "https://test.api.migrata.systems/mcp",
-      "headers": { "X-Api-Key": "YOUR_MIGRATA_TEST_API_KEY" }
+      "url": "https://api.migrata.systems/mcp",
+      "headers": { "X-Api-Key": "YOUR_MIGRATA_API_KEY" }
     }
   }
 }
@@ -26,7 +26,7 @@ In Cline, keep **auto-approve off** for the Migrata server's tools, or at most f
 
 ## Before you trust it with production
 
-- Connect the **sandbox** first (`https://test.api.migrata.systems/mcp`, test key), run `node examples/node/doctor.mjs`, then switch.
+- Start with a read-only key and run `node examples/node/doctor.mjs`. Add create scopes when you need them.
 - Give the agent a **`migrations:read`** key until you want it to create or start jobs. Keys decide which tools exist (see [security](../security.md)).
 - Keep confirmations on for destructive tools: `start_bulk_migration`, `resume_msp_forwarding`, `flush_bulk_mail_park`, `cancel_bulk_migration`, `delete_bulk_migration`.
 - Add the rules in [`agents/core.md`](../../agents/core.md) (short version: [`agents/short.md`](../../agents/short.md)) and the prompts in [`prompts/`](../../prompts/README.md). Tool list: [`docs/tools.md`](../tools.md).

@@ -10,4 +10,4 @@ PORT=9000 node server.mjs
 
 Key prefixes pick the behaviour: `read-…` sees only `migrations:read` tools, `nonmsp-…` sees no MSP tools, anything else is a full MSP key. It serves 44 tool names and 3 resources, with illustrative data for the read tools; other tools echo their arguments.
 
-**Not the real API.** Response shapes are invented for the demo. Always confirm against the real server (sandbox) before relying on a field.
+**Not the real API.** Response shapes are invented for the demo. Always confirm against the real server (a read-only key is enough) before relying on a field.

@@ -1,6 +1,6 @@
 # Minimal Migrata MCP client for PowerShell 7+ (and Windows PowerShell 5.1). No modules needed.
 # The server is stateless Streamable HTTP: each call is one POST of a JSON-RPC message.
-$script:DefaultUrl = 'https://test.api.migrata.systems/mcp'   # sandbox on purpose
+$script:DefaultUrl = 'https://api.migrata.systems/mcp'
 $script:NextId = 1
 
 function Get-MigrataConfig {

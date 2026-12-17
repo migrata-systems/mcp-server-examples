@@ -7,7 +7,7 @@ Add this to `~/.codex/config.toml` (or `.codex/config.toml` in a trusted project
 
 ```toml
 [mcp_servers.migrata-systems]
-url = "https://test.api.migrata.systems/mcp"
+url = "https://api.migrata.systems/mcp"
 bearer_token_env_var = "MIGRATA_API_KEY"
 ```
 
@@ -25,7 +25,7 @@ Sources: [Codex MCP docs](https://developers.openai.com/codex/mcp), [config samp
 
 ## Before you trust it with production
 
-- Connect the **sandbox** first (`https://test.api.migrata.systems/mcp`, test key), run `node examples/node/doctor.mjs`, then switch.
+- Start with a read-only key and run `node examples/node/doctor.mjs`. Add create scopes when you need them.
 - Give the agent a **`migrations:read`** key until you want it to create or start jobs. Keys decide which tools exist (see [security](../security.md)).
 - Keep confirmations on for destructive tools: `start_bulk_migration`, `resume_msp_forwarding`, `flush_bulk_mail_park`, `cancel_bulk_migration`, `delete_bulk_migration`.
 - Add the rules in [`agents/core.md`](../../agents/core.md) (short version: [`agents/short.md`](../../agents/short.md)) and the prompts in [`prompts/`](../../prompts/README.md). Tool list: [`docs/tools.md`](../tools.md).

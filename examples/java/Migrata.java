@@ -14,7 +14,7 @@ import java.time.Duration;
 public class Migrata {
     public static void main(String[] a) throws Exception {
         if (a.length == 0) { System.err.println("usage: tools | resources | read <uri> | call <tool> [json-args]"); System.exit(2); }
-        String url = System.getenv().getOrDefault("MIGRATA_MCP_URL", "https://test.api.migrata.systems/mcp"); // sandbox on purpose
+        String url = System.getenv().getOrDefault("MIGRATA_MCP_URL", "https://api.migrata.systems/mcp");
         String key = System.getenv("MIGRATA_API_KEY");
         if (key == null || key.isEmpty()) { System.err.println("Set MIGRATA_API_KEY (see .env.example)"); System.exit(1); }
 

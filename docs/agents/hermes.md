@@ -4,14 +4,14 @@
 
 ## Connect
 ```bash
-hermes mcp add migrata-systems --url https://test.api.migrata.systems/mcp
+hermes mcp add migrata-systems --url https://api.migrata.systems/mcp
 hermes mcp test migrata-systems
 ```
 or in `~/.hermes/config.yaml`:
 ```yaml
 mcp_servers:
   migrata-systems:
-    url: https://test.api.migrata.systems/mcp
+    url: https://api.migrata.systems/mcp
     headers:
       X-Api-Key: ${MIGRATA_API_KEY}
 ```
@@ -28,7 +28,7 @@ Sources: [Hermes skills system](https://hermes-agent.nousresearch.com/docs/user-
 
 ## Before you trust it with production
 
-- Connect the **sandbox** first (`https://test.api.migrata.systems/mcp`, test key), run `node examples/node/doctor.mjs`, then switch.
+- Start with a read-only key and run `node examples/node/doctor.mjs`. Add create scopes when you need them.
 - Give the agent a **`migrations:read`** key until you want it to create or start jobs. Keys decide which tools exist (see [security](../security.md)).
 - Keep confirmations on for destructive tools: `start_bulk_migration`, `resume_msp_forwarding`, `flush_bulk_mail_park`, `cancel_bulk_migration`, `delete_bulk_migration`.
 - Add the rules in [`agents/core.md`](../../agents/core.md) (short version: [`agents/short.md`](../../agents/short.md)) and the prompts in [`prompts/`](../../prompts/README.md). Tool list: [`docs/tools.md`](../tools.md).

@@ -6,7 +6,7 @@ Add this to `~/.codeium/windsurf/mcp_config.json` (or use Windsurf's MCP panel):
 {
   "mcpServers": {
     "migrata-systems": {
-      "serverUrl": "https://test.api.migrata.systems/mcp",
+      "serverUrl": "https://api.migrata.systems/mcp",
       "headers": { "X-Api-Key": "${env:MIGRATA_API_KEY}" }
     }
   }

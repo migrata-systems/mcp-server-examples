@@ -3,7 +3,7 @@
 > Claude Duet is Anthropic's proactive, always-on agent. It uses MCP servers rather than a proprietary connector registry.
 
 ## Connect
-Add Migrata as a remote MCP server from Duet's connector or MCP settings: URL `https://test.api.migrata.systems/mcp`, header `X-Api-Key: <key>` (or `Authorization: Bearer <key>`). Menu names are changing while Duet is in preview.
+Add Migrata as a remote MCP server from Duet's connector or MCP settings: URL `https://api.migrata.systems/mcp`, header `X-Api-Key: <key>` (or `Authorization: Bearer <key>`). Menu names are changing while Duet is in preview.
 
 ## Because it runs unattended
 A proactive agent acts while you are away, so the safety defaults matter more here than anywhere:
@@ -15,7 +15,7 @@ Good scheduled jobs for it: the [morning triage](../../skills/migrata-msp-mornin
 
 ## Before you trust it with production
 
-- Connect the **sandbox** first (`https://test.api.migrata.systems/mcp`, test key), run `node examples/node/doctor.mjs`, then switch.
+- Start with a read-only key and run `node examples/node/doctor.mjs`. Add create scopes when you need them.
 - Give the agent a **`migrations:read`** key until you want it to create or start jobs. Keys decide which tools exist (see [security](../security.md)).
 - Keep confirmations on for destructive tools: `start_bulk_migration`, `resume_msp_forwarding`, `flush_bulk_mail_park`, `cancel_bulk_migration`, `delete_bulk_migration`.
 - Add the rules in [`agents/core.md`](../../agents/core.md) (short version: [`agents/short.md`](../../agents/short.md)) and the prompts in [`prompts/`](../../prompts/README.md). Tool list: [`docs/tools.md`](../tools.md).

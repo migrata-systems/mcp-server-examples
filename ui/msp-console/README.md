@@ -7,7 +7,7 @@ export MIGRATA_API_KEY=...        # a migrations:read MSP key is enough
 node server.mjs                   # http://127.0.0.1:3000
 ```
 
-It uses the **test endpoint** unless `MIGRATA_MCP_URL` says otherwise.
+It uses `https://api.migrata.systems/mcp` unless `MIGRATA_MCP_URL` says otherwise.
 
 ## Why it is safe to run
 

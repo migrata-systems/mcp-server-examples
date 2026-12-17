@@ -9,7 +9,7 @@ import time
 import urllib.error
 import urllib.request
 
-DEFAULT_URL = "https://test.api.migrata.systems/mcp"  # sandbox on purpose
+DEFAULT_URL = "https://api.migrata.systems/mcp"
 
 
 class McpToolError(Exception):

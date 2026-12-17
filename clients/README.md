@@ -4,7 +4,6 @@ All clients need two things: the URL and your API key in a header.
 
 | | |
 |---|---|
-| Sandbox | `https://test.api.migrata.systems/mcp` (test keys) |
 | Production | `https://api.migrata.systems/mcp` (production keys) |
 | Header | `X-Api-Key: <key>`, or `Authorization: Bearer <key>` for clients that only offer a bearer token |
 
@@ -20,6 +19,6 @@ All clients need two things: the URL and your API key in a header.
 
 Hosted chat products (for example ChatGPT or claude.ai connectors) only work if they let you set a bearer token or custom header for a remote server. Client settings change often: if a format here no longer matches, follow the client's own docs for "remote MCP server with headers" and use the URL and header from the table.
 
-**All configs here point at the sandbox.** Switch to production deliberately.
+**All configs here point at `https://api.migrata.systems/mcp`.** Start with a read-only key.
 
 Smoke-test any key before configuring a client: `node examples/node/doctor.mjs`.

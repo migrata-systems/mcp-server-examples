@@ -5,7 +5,7 @@
 #   ./mcp.sh read migrata://docs/providers
 #   ./mcp.sh call get_migration '{"id":"mig_abc123"}'
 set -euo pipefail
-URL="${MIGRATA_MCP_URL:-https://test.api.migrata.systems/mcp}"   # sandbox on purpose
+URL="${MIGRATA_MCP_URL:-https://api.migrata.systems/mcp}"
 : "${MIGRATA_API_KEY:?Set MIGRATA_API_KEY (see .env.example)}"
 
 case "${1:-}" in

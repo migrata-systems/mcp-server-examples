@@ -1,9 +1,9 @@
 # Claude Code
 
 ```bash
-# sandbox first
-claude mcp add --transport http migrata-systems https://test.api.migrata.systems/mcp \
-  --header "X-Api-Key: $MIGRATA_TEST_API_KEY"
+# start with a read-only key
+claude mcp add --transport http migrata-systems https://api.migrata.systems/mcp \
+  --header "X-Api-Key: $MIGRATA_API_KEY"
 ```
 
 For production use `https://api.migrata.systems/mcp` and your production key. Add `--scope project` to write it to `.mcp.json` for the team (keep the key out of that file: use an environment variable there, `"X-Api-Key": "${MIGRATA_API_KEY}"`), or `--scope user` for all your projects.
